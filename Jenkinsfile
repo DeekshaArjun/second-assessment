@@ -1,0 +1,52 @@
+
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK'
+        maven 'Maven'
+    }
+
+    stages {
+
+        stage('GitHub Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                bat 'mvn clean compile'
+            }
+        }
+
+        stage('Unit Testing') {
+            steps {
+                bat 'mvn test'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    bat '''
+                    mvn sonar:sonar ^
+                    -Dsonar.projectKey=second-assessment ^
+                    -Dsonar.projectName=second-assessment
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Calculator Pipeline Successful!'
+        }
+
+        failure {
+            echo 'Calculator Pipeline Failed!'
+        }
+    }
+}
