@@ -8,7 +8,6 @@ pipeline {
     }
 
     stages {
-
         stage('GitHub Checkout') {
             steps {
                 checkout scm
@@ -31,9 +30,9 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     bat '''
-                    mvn sonar:sonar ^
-                    -Dsonar.projectKey=second-assessment ^
-                    -Dsonar.projectName=second-assessment
+                        mvn org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar ^
+                        -Dsonar.projectKey=second-assessment ^
+                        -Dsonar.projectName=second-assessment
                     '''
                 }
             }
